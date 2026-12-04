@@ -1,7 +1,8 @@
 // Self-check (Supabase build): runs the page script against a stub DOM and
 // the STUB Supabase client (sb-stub.js) serving the demo fixture
 // (demo-fixture.json — the seeded demo dataset as Postgres rows), renders
-// every route, and verifies every href="#..." resolves.
+// every route, and verifies every internal href is a clean path (no "#"
+// links anywhere) that resolves to a defined route.
 //
 // Adaptations from the localStorage-era selfcheck (assertions unchanged
 // unless listed here):
@@ -86,12 +87,20 @@ const $el = (s) => (els[s] = els[s] || el(s));
 const listeners = [];
 const backend = createStub(fixture, { registrationFix: true });
 function bootWorld() {
+  const setUrl = (u) => {
+    if (typeof u !== "string") return;
+    const [beforeHash, ...hashParts] = u.split("#");
+    const [pathname, ...searchParts] = beforeHash.split("?");
+    ctx.location.pathname = pathname || "/";
+    ctx.location.search = searchParts.length ? "?" + searchParts.join("?") : "";
+    ctx.location.hash = hashParts.length ? "#" + hashParts.join("#") : "";
+  };
   const ctx = {
     console, setTimeout, clearTimeout, Date, Math, JSON, encodeURIComponent, decodeURIComponent, String, Object, Array,
     atob, btoa, TextEncoder, TextDecoder, Blob, URL, crypto,
     __SB_CLIENT__: backend.client,
-    location: { hash: "", replace(h) { this.hash = h; } },
-    history: { replaceState: (a, b, h) => { ctx.location.hash = h; } },
+    location: { pathname: "/", search: "", hash: "", replace(u) { setUrl(u); } },
+    history: { pushState: (a, b, u) => setUrl(u), replaceState: (a, b, u) => setUrl(u) },
     matchMedia: () => ({ matches: true, addEventListener: noop }),
     requestAnimationFrame: (f) => f(), scrollTo: noop, open: noop,
     addEventListener: (t) => listeners.push("window:" + t),
@@ -234,7 +243,7 @@ if (/Open the owner console/.test(markup)) fails.push("Static markup still conta
 const secretSpan = markup.match(/<span([^>]*)data-owner-secret([^>]*)>©<\/span>/);
 if (!secretSpan) fails.push("Footer © secret hook (a span with data-owner-secret) is missing from the footer");
 else if (/\b(title|href)\s*=/.test(secretSpan[1] + secretSpan[2])) fails.push("Footer © secret hook must not carry a title or href");
-if (!code.includes('closest("[data-owner-secret]")') || !code.includes('location.hash = "#/portal/owner"')) fails.push("The secret © click handler is not wired to the owner route");
+if (!code.includes('closest("[data-owner-secret]")') || !code.includes('go("/portal/owner")')) fails.push("The secret © click handler is not wired to the owner route");
 // Footer credit line: one centered link inside the bar, between the © line and the legal links, gold on hover.
 if (!markup.includes('<a class="x-credit" href="https://mohan.brandique.in" target="_blank" rel="noopener">Designed and developed by K. Mohan Rao</a>')) fails.push("Footer credit link (Designed and developed by K. Mohan Rao → mohan.brandique.in) is missing");
 if (!/\.x-credit:hover\{color:#facc15\}/.test(html)) fails.push("Footer credit hover rule (.x-credit:hover → #facc15) is missing");
@@ -775,12 +784,16 @@ console.log("portal: admin tabs, forms, student views, year-wise B.Tech fees, pr
 const checked = new Set();
 for (const [where, h] of sources) {
   const local = new Set([...ids(h), ...staticIds]);
-  for (const m of h.matchAll(/href="#([^"]*)"/g)) {
+  for (const m of h.matchAll(/href="([^"]*)"/g)) {
     const v = m[1];
-    if (v[0] === "/" || v === "") {
-      const r = resolve(v); checked.add(r);
-      if (!ROUTES[r]) fails.push(`${where}: href="#${v}" -> no route`);
-    } else if (!local.has(v)) fails.push(`${where}: anchor href="#${v}" has no matching id`);
+    if (v.startsWith("#")) { fails.push(`${where}: hash link remains: href="${v}"`); continue; }
+    if (v[0] === "/" && v[1] !== "/") {
+      const r = resolve(v.split(/[?#]/)[0]); checked.add(r);
+      if (!ROUTES[r]) fails.push(`${where}: href="${v}" -> no route`);
+    }
+  }
+  for (const m of h.matchAll(/data-scroll="([^"]+)"/g)) {
+    if (!local.has(m[1])) fails.push(`${where}: data-scroll="${m[1]}" has no matching id`);
   }
   if (/coming soon/i.test(h)) fails.push(`${where}: still says "Coming soon"`);
 }
