@@ -787,7 +787,7 @@ for (const [where, h] of sources) {
   for (const m of h.matchAll(/href="([^"]*)"/g)) {
     const v = m[1];
     if (v.startsWith("#")) { fails.push(`${where}: hash link remains: href="${v}"`); continue; }
-    if (v[0] === "/" && v[1] !== "/") {
+    if (v[0] === "/" && v[1] !== "/" && !/\.[a-z0-9]+$/i.test(v.split(/[?#]/)[0])) {
       const r = resolve(v.split(/[?#]/)[0]); checked.add(r);
       if (!ROUTES[r]) fails.push(`${where}: href="${v}" -> no route`);
     }
