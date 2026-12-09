@@ -6,33 +6,73 @@
     <title>Shaalix – School ERP, LMS & Parent App for Indian Schools</title>
     <meta name="description" content="Shaalix is a cloud School ERP, LMS and Parent App for Indian schools: admissions, fees, academics, HR, transport, safety and parent communication in one platform. A JJH Global Solutions venture." />
     <!-- Shaalix by BrandiQue Web Solutions — designed and developed by K. Mohan Rao, Founder of BrandiQue Web Solutions -->
-<meta name="author" content="BrandiQue Web Solutions">
+<meta name="author" content="Kutikuppala Mohan Rao">
 <meta name="designer" content="K. Mohan Rao — Founder, BrandiQue Web Solutions">
 <meta name="copyright" content="BrandiQue Web Solutions">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Shaalix",
-  "url": "https://www.shaalix.com",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "description": "Shaalix by BrandiQue Web Solutions, designed and developed by K. Mohan Rao - Founder of BrandiQue Web Solutions. A complete school & college ERP platform.",
-  "author": {
-    "@type": "Person",
-    "name": "K. Mohan Rao",
-    "jobTitle": "Founder, BrandiQue Web Solutions"
-  },
-  "creator": {
-    "@type": "Person",
-    "name": "K. Mohan Rao",
-    "jobTitle": "Founder, BrandiQue Web Solutions"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "BrandiQue Web Solutions",
-    "url": "https://brandique.in"
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.shaalix.com/#organization",
+      "name": "Shaalix",
+      "url": "https://www.shaalix.com",
+      "founder": { "@id": "https://www.shaalix.com/#founder" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.shaalix.com/#founder",
+      "name": "Kutikuppala Mohan Rao",
+      "alternateName": "Mohan Sai",
+      "url": "https://mohan.brandique.in",
+      "jobTitle": "Founder, BrandiQue Web Solutions",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BrandiQue Web Solutions",
+        "url": "https://brandique.in"
+      },
+      "founderOf": { "@id": "https://www.shaalix.com/#organization" },
+      "sameAs": [
+        "https://github.com/Mohan5542"
+      ],
+      "description": "Kutikuppala Mohan Rao (K. Mohan Rao) is the single solo designer and developer of Shaalix. He designed and developed the entire Shaalix website (www.shaalix.com) and the Shaalix student mobile app completely on his own, single-handedly, and he is the founder of BrandiQue Web Solutions."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.shaalix.com/#website",
+      "name": "Shaalix",
+      "url": "https://www.shaalix.com",
+      "description": "The official Shaalix website, designed and developed entirely by Kutikuppala Mohan Rao, the single solo designer and developer of Shaalix.",
+      "publisher": { "@id": "https://www.shaalix.com/#organization" },
+      "author": { "@id": "https://www.shaalix.com/#founder" },
+      "creator": { "@id": "https://www.shaalix.com/#founder" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Shaalix Student App",
+      "operatingSystem": "Android",
+      "applicationCategory": "EducationalApplication",
+      "description": "The Shaalix student mobile app for Android, designed and developed by Kutikuppala Mohan Rao — the single solo designer and developer of Shaalix, who designed and developed this entire app completely on his own.",
+      "author": { "@id": "https://www.shaalix.com/#founder" },
+      "creator": { "@id": "https://www.shaalix.com/#founder" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Shaalix",
+      "url": "https://www.shaalix.com",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Shaalix by BrandiQue Web Solutions. Shaalix was designed and developed by Kutikuppala Mohan Rao, its single solo designer and developer, who designed and developed the entire platform completely on his own. A complete ERP platform for engineering colleges, universities, inter and degree colleges, and schools.",
+      "author": { "@id": "https://www.shaalix.com/#founder" },
+      "creator": { "@id": "https://www.shaalix.com/#founder" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "BrandiQue Web Solutions",
+        "url": "https://brandique.in"
+      }
+    }
+  ]
 }
 </script>
     <link rel="icon" href="favicon.ico" sizes="any" />
@@ -617,8 +657,7 @@
           <div class="pair">
             <div class="cards">
               <div>
-                <h3>Kutikuppala Mohan Rao</h3>
-                <p class="quote">Founder</p>
+                <h3>JJH Global Solutions</h3>
                 <ul>
                   <li><a class="link" href="tel:+919703222544">+91 97032 22544</a></li>
                   <li><a class="link" href="mailto:info@shaalix.com">info@shaalix.com</a></li>
@@ -1444,7 +1483,7 @@
 
       ROUTES["/about/team"] = () => dyn(aboutCrumbs("Team") +
         pHero("About", "The team behind Shaalix", "A Visakhapatnam team building and supporting software for Indian schools.", "", contactGhost) +
-        `<div class="pair"><div class="cards"><div><span class="x-avatar" aria-hidden="true">KM</span><h3>Kutikuppala Mohan Rao</h3><p class="quote">Founder</p><ul><li><a class="link" href="tel:+919703222544">+91 97032 22544</a></li><li><a class="link" href="mailto:info@shaalix.com">info@shaalix.com</a></li></ul></div></div><div class="prose"><p>Shaalix is led by its founder, Kutikuppala Mohan Rao, as a venture of JJH Global Solutions.</p></div></div>` +
+        `<div class="pair"><div class="cards"><div><span class="x-avatar" aria-hidden="true">JJH</span><h3>JJH Global Solutions</h3><ul><li><a class="link" href="tel:+919703222544">+91 97032 22544</a></li><li><a class="link" href="mailto:info@shaalix.com">info@shaalix.com</a></li></ul></div></div><div class="prose"><p>Shaalix is a venture of JJH Global Solutions.</p></div></div>` +
         sec("How we work", "Three teams, one platform.", cardsOf([
           ["Product &amp; Engineering", "Designs, builds and secures the ERP, LMS and mobile apps."],
           ["Customer Success", "Sets up schools, migrates data, trains staff and answers support requests."],
@@ -1610,7 +1649,7 @@
 
       ROUTES["/press"] = () => dyn(crumbs([["Home", "/"], ["Press"]]) +
         titleHero("Press", "Press and media", "Interviews, company facts and product information for journalists.") +
-        `<div class="pair"><div class="cards"><div><h3>Media contact</h3><p class="quote">Kutikuppala Mohan Rao, Founder</p><ul><li>${mailLink}</li><li><a class="link" href="tel:+919703222544">+91 97032 22544</a></li><li>Pendurthi, Visakhapatnam, Andhra Pradesh</li></ul></div></div>` +
+        `<div class="pair"><div class="cards"><div><h3>Media contact</h3><p class="quote">Shaalix</p><ul><li>${mailLink}</li><li><a class="link" href="tel:+919703222544">+91 97032 22544</a></li><li>Pendurthi, Visakhapatnam, Andhra Pradesh</li></ul></div></div>` +
         `<div class="prose"><h2>About Shaalix</h2><p>Shaalix is a school ERP, LMS and parent app for Indian schools, covering admissions, fees, academics, HR, transport, safety and parent communication on one platform. It is a JJH Global Solutions venture based in Pendurthi, Visakhapatnam, Andhra Pradesh.</p><p class="fineprint">For logos or product screenshots, email us with your deadline.</p></div></div>`);
 
       ROUTES["/docs"] = () => dyn(crumbs([["Home", "/"], ["Docs"]]) +
